@@ -1,6 +1,6 @@
 # Status and roadmap
 
-**Documentation checkpoint: 0.0.28. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
+**Documentation checkpoint: 0.0.30. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
 
 Use the current executable's `capabilities`, command schemas and `world.describe` to determine what a particular build includes. Compile-time options change the available surface.
 
@@ -8,15 +8,15 @@ Use the current executable's `capabilities`, command schemas and `world.describe
 
 - Persistent world authoring, typed built-in components, guarded transactions, undo/redo and shared local sessions.
 - glTF/GLB import, editable hierarchies, cooked models/textures/audio and material authoring.
-- Vulkan geometry, direct lighting, shadow maps, texture/normal maps, culling, MSAA and GPU skinning.
+- Vulkan geometry, direct lighting, procedural sky, shadow maps, texture/normal maps, culling, MSAA and GPU skinning.
 - Optional fixed-step physics, capsule locomotion, kinematic interactions and runtime animation.
 - Native player input, keyboard/mouse/gamepad profiles and scripted replay.
 - Optional direct-path/HRTF acoustics, sound events and native-player audio output.
 - Experimental C# gameplay with the documented reload and state contracts.
 - Portable project manifests and validated native game bundles.
-- Optional desktop panels, typed editing, Scene navigation, transform gizmos and saved layouts. The 0.0.28 checkpoint adds real-time Play/Pause/Step and Game-camera preview.
+- Optional desktop panels, typed editing, Scene navigation, transform gizmos and saved layouts. Real-time Play/Pause/Step, keyboard/mouse Game-view controls and typed sky/environment editing are implemented.
 
-Each subsystem has explicit constraints. For example, Game view does not yet connect editor gameplay input/audio, and animation does not include a complete blending, retargeting or IK system.
+Each subsystem has explicit constraints. For example, editor gamepad input and audio output remain unfinished, and animation does not include a complete blending, retargeting or IK system.
 
 ## Still planned or unfinished
 
