@@ -1,6 +1,6 @@
 # Status and roadmap
 
-**Documentation checkpoint: 0.0.35. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
+**Documentation checkpoint: 0.0.36. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
 
 Use the current executable's `capabilities`, command schemas and `world.describe` to determine what a particular build includes. Compile-time options change the available surface.
 
@@ -12,7 +12,7 @@ Use the current executable's `capabilities`, command schemas and `world.describe
 - Optional fixed-step physics, capsule locomotion, kinematic interactions and runtime animation with timed crossfades. Explicit static triangle collision preserves geometric openings and reports source triangle IDs in native/JSON ray queries; see [Mesh collision](https://github.com/OvershockStudios/poimaengine/wiki/Mesh-Collision).
 - Native player input, keyboard/mouse/gamepad profiles and scripted replay.
 - Optional direct-path/HRTF acoustics, sound events and native-player audio output.
-- C# gameplay with compatible CoreCLR development reloads and a bounded Native AOT route for Linux/Windows compiled game libraries.
+- C# gameplay with session-configured editor Play, typed live fields, compatible CoreCLR development reloads and a bounded Native AOT route for Linux/Windows compiled game libraries.
 - Portable project manifests and validated native game bundles.
 - Desktop editor with independent dockable Scene and Game views, typed editing, Scene navigation, transform gizmos and saved layouts. Real-time Play/Pause/Step, keyboard/mouse Game-view controls and typed sky/environment editing are implemented. The editor and CLI are first-class interfaces; headless builds remain supported.
 
@@ -43,3 +43,5 @@ The Linux headless checks cover the dependency-free configuration. Hosted CI is 
 Detailed implementation contracts and recorded validation remain in the public repository.
 
 The [0.0.35 checkpoint](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-native-gameplay.json) records native C# execution and CoreCLR/native comparisons on Linux and Windows, a CoreCLR-disabled Linux build, a relocated 480-tick Windows game replay, and the final packaged editor passing 232 actions with an inspected screenshot. An earlier GUI run lost capture during concurrent Windows tests; the unchanged isolated rerun passed, with external interference remaining an inference. These fixtures do not establish production performance or clean-machine compatibility.
+
+The [0.0.36 checkpoint](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-editor-gameplay.json) records session-configured C# editor Play, guarded typed fields and compatible assembly reload. Eight native Windows groups, 192 focused GUI actions with 100 reloads, the 232-action editor regression, and 33 runtime/28 authoring-only Linux suites passed. Readable control-content renders were inspected; the locked Windows session prevented OS screenshots. Compilation remains external and launch profiles remain session-local.

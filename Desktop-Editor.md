@@ -27,6 +27,12 @@ Packaging restores locked frontend dependencies and includes the .NET runtime. V
 
 Single selection is supported. Multiselect, drag-and-drop imports and complete animation/VFX authoring interfaces are unfinished. Some components use a clearly labeled JSON Inspector fallback.
 
+## C# gameplay
+
+**Window → C# Gameplay** selects a prebuilt C# assembly and game type for the current editor session. Play loads it before the first simulation tick. Pause to inspect typed fields, apply guarded value edits or reload compatible code without resetting the existing state. The window distinguishes its observed state from current runtime counters; conflicting edits retain their drafts. Agents configure the same native session through `desktop.gameplay.configure` and use the existing runtime load/edit/inspect operations.
+
+Compile with your IDE or `dotnet build`. The editor package includes its matching development runtime and bridge; automatic compilation and persistent launch profiles are not implemented. Stop discards live values, and the next Play uses the configured initial values. Failed startup stops the new simulation while preserving the authored world. See the [editor gameplay guide](https://github.com/OvershockStudios/poimaengine/blob/main/docs/EDITOR_GAMEPLAY.md) for configuration, reload and retry contracts.
+
 ## Static mesh collision
 
 Expand an imported object's **StaticMesh** section and choose **Add static collision**. This creates a separate `MeshCollider` reference in one undoable edit. Its Inspector exposes the collision asset, primitive index, friction and restitution; **Remove collision** removes it. Stop playback and apply or reload existing drafts before attaching or removing collision.
