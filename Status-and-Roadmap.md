@@ -40,4 +40,4 @@ The [implementation status](https://github.com/OvershockStudios/poimaengine/blob
 
 The Linux headless checks cover the dependency-free configuration. Hosted CI is not currently configured. Windows GPU and desktop checks run separately. Current tests do not qualify every driver, multi-display setup, console, installer or production workload.
 
-See [contributing](https://github.com/OvershockStudios/poimaengine/wiki/Contributing) for ways to help close specific gaps. Detailed implementation contracts remain in the public repository.
+Detailed implementation contracts and recorded validation remain in the public repository.

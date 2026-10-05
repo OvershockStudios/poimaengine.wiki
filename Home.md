@@ -12,7 +12,7 @@ Poima is an experimental 3D game engine designed for humans and development agen
 | [Architecture](https://github.com/OvershockStudios/poimaengine/wiki/Architecture) | The native service, runtime, renderer and editor. |
 | [Mesh collision](https://github.com/OvershockStudios/poimaengine/wiki/Mesh-Collision) | Static collision preserving geometric openings, Inspector authoring and query limits. |
 | [Animation](https://github.com/OvershockStudios/poimaengine/wiki/Animation) | Imported rigs, timed crossfades, typed initial settings and paused live controls. |
-| [Contributing](https://github.com/OvershockStudios/poimaengine/wiki/Contributing) | Development setup, verification and review expectations. |
+| [Development](https://github.com/OvershockStudios/poimaengine/wiki/Development) | Development setup, verification and review expectations. |
 
 The core and native player use C++20. The renderer uses Vulkan. The Windows desktop uses C#/Avalonia with independent native Vulkan Scene and Game views. C# gameplay is a separate, experimental runtime integration; it is not required for native headless authoring.
 

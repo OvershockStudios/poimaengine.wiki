@@ -6,7 +6,7 @@
 - [Agent workflow](https://github.com/OvershockStudios/poimaengine/wiki/Agent-Workflow)
 - [Architecture](https://github.com/OvershockStudios/poimaengine/wiki/Architecture)
 - [Status and roadmap](https://github.com/OvershockStudios/poimaengine/wiki/Status-and-Roadmap)
-- [Contributing](https://github.com/OvershockStudios/poimaengine/wiki/Contributing)
+- [Development](https://github.com/OvershockStudios/poimaengine/wiki/Development)
 
 **Detailed references**
 

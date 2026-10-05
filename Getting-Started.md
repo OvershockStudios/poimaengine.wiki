@@ -37,9 +37,9 @@ The last command opens a newline-delimited JSON-RPC session. Send one request pe
 
 Use the returned schemas and revision when constructing edits. Do not assume a starter's revision or entity IDs.
 
-## Choose the next feature
+## Available workflows
 
-| Need | Next step |
+| Workflow | Documentation and configuration |
 | --- | --- |
 | Headless physics and animation | Configure/build/test with `runtime-headless`; this fetches pinned Jolt and EnTT sources. |
 | Human visual editing | Follow [Desktop editor](https://github.com/OvershockStudios/poimaengine/wiki/Desktop-Editor). |
