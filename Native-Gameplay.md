@@ -17,3 +17,12 @@ Read-only project inspection checks metadata and inventories without executing g
 The [0.0.35 evidence](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-native-gameplay.json) covers ten actual native-module groups and twelve exact CoreCLR/native comparison checkpoints on each of Linux and Windows. A Linux engine built without CoreCLR support also passes the native fixture. A relocated Windows Vulkan bundle matches a 480-tick direct replay's state and pixels without changing its files.
 
 The state/service SDK remains bounded. Arbitrary managed plugin loading, general gameplay/component extensibility, clean-machine deployment, console publication and game-scale performance remain unqualified. Hashes validate the supplied inventory; they are not signatures.
+
+
+## Gameplay save requests
+
+`GameContext` exposes typed save/load requests, memory-only results and last-restore metadata. The owner services one request after an atomic batch succeeds; failed batches leave no save writes. Loading replaces the runtime with a fresh epoch, resets player input/audio/timing and preserves authored content. Standalone games configure an existing external folder with `game run --save-root`. [Contract and limits](https://github.com/OvershockStudios/poimaengine/blob/main/docs/GAMEPLAY_SAVES.md).
+
+This extension requires services ABI 4. Rebuild the managed SDK/bridge and republish native libraries; gameplay bundles require a runtime descriptor declaring the matching ABI. Save migrations and asynchronous storage remain unfinished.
+
+[Gameplay save qualification](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-gameplay-save-requests.json) covers actual native libraries on Linux and Windows, a CoreCLR-disabled engine and a relocated Windows bundle saving outside its immutable files. The test host has .NET installed; this is not clean-machine deployment qualification.
