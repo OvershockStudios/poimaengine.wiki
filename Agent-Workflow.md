@@ -64,3 +64,9 @@ The native service exposes `save.status`, `save.configure`, `save.inspect`, `sav
 ## Shared profiling
 
 `profiler.start`, `stop`, `status`, `events`, `summary` and `export` inspect the same bounded native capture as Window → Profiler. IDs guard against stale replacement; paging and export read a sealed capture. CPU spans retain failed/rolled-back work, while GPU durations remain separate observations. [Contract and limits](https://github.com/OvershockStudios/poimaengine/blob/main/docs/PROFILER.md).
+
+## Automatic editor ticks
+
+Editor Play commits each fixed tick independently, up to eight per owner poll. A failed automatic tick pauses at the last successful state. Explicit multi-tick `runtime.step` requests retain whole-batch rollback. Tick-originated saves are serviced after their requesting tick; a load stops the remaining catch-up ticks and opens a fresh paused session.
+
+`desktop.input.inspect.last_applied.frames` records each committed input frame from the most recent controlled poll (at most eight). Replay each entry as a one-tick request while paused. The legacy `input` field contains only the first frame; it cannot represent mouse backlog consumed by later ticks. See the [editor contract](https://github.com/OvershockStudios/poimaengine/blob/main/docs/DESKTOP_EDITOR.md).
