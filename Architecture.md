@@ -29,4 +29,4 @@ Core mutations, transport dispatch and desktop drawing are serialized on their o
 
 Poima is an independent implementation, not an id Tech 4 fork. Windows Vulkan workflows and Linux headless workflows have recorded qualification. Console backends and native Linux desktop rendering remain future or unqualified work.
 
-For design detail, see the [architecture plan](https://github.com/OvershockStudios/poimaengine/blob/main/docs/ENGINE_PLAN.md), [runtime contract](https://github.com/OvershockStudios/poimaengine/blob/main/docs/RUNTIME.md), and [implementation status](https://github.com/OvershockStudios/poimaengine/blob/main/docs/IMPLEMENTATION_STATUS.md). Planned systems in the architecture document are not automatically implemented capabilities.
+For implemented behavior, see the [runtime contract](https://github.com/OvershockStudios/poimaengine/blob/main/docs/RUNTIME.md) and [implementation status](https://github.com/OvershockStudios/poimaengine/blob/main/docs/IMPLEMENTATION_STATUS.md). The public [status and roadmap](https://github.com/OvershockStudios/poimaengine/wiki/Status-and-Roadmap) distinguishes present capabilities from future goals.
