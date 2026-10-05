@@ -60,3 +60,7 @@ The older [ImGui frontend](https://github.com/OvershockStudios/poimaengine/blob/
 Select an imported rig to edit its initial named clip, time, speed, looping and playing state with the usual Apply/Undo workflow. During Play, a separate live panel shows destination playback and transition progress. Pause, load the current state, then seek/hold, play or crossfade to another clip. Each labeled action advances the whole simulation by one tick and leaves authored settings untouched.
 
 Live commands use the observed session/tick. Reload live state after stepping or external changes; stale commands reject without overwriting their fields. Dirty authored drafts also block submission. See [Animation](https://github.com/OvershockStudios/poimaengine/wiki/Animation) for the transition contract and current limits.
+
+## Runtime saves
+
+Open **Window > Saves** or **File > Runtime saves**. Choose an existing folder, inspect a named slot, then save or load while paused. The tool preserves failed requests for retry, rejects stale observations, and offers explicit corruption recovery. Loading preserves authored edits and restores C# state against its original trusted module. [Workflow and limits](https://github.com/OvershockStudios/poimaengine/blob/main/docs/EDITOR_SAVES.md).
