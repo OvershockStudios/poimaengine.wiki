@@ -56,3 +56,7 @@ The desktop exposes `desktop.play.*` and `desktop.view` for clock control and Sc
 Completed observations identify the rendered source, revision, tick, camera and renderer diagnostics. They contain the native viewport, not the desktop panels. Keep the guarded state stable while a capture is pending; stale observations must not be treated as fresh evidence.
 
 Read the exact [world protocol](https://github.com/OvershockStudios/poimaengine/blob/main/docs/WORLD_SERVICE.md), [local transport](https://github.com/OvershockStudios/poimaengine/blob/main/docs/SHARED_SESSIONS.md) and [desktop API](https://github.com/OvershockStudios/poimaengine/blob/main/docs/DESKTOP_EDITOR.md) before building a client. Imports and simulation calls remain synchronous; token-efficient discovery does not imply background scheduling or a finished autonomous-agent framework.
+
+## Save and restore runtime state
+
+The native service exposes `save.status`, `save.configure`, `save.inspect`, `save.write` and `save.load` through the same CLI and editor connection. Writes carry slot/configuration/runtime guards and durable retry IDs. Loads stage a candidate and replace the runtime under a fresh session ID without changing authored edits. Editor playback must be paused for save mutations. See the [complete contract and examples](https://github.com/OvershockStudios/poimaengine/blob/main/docs/RUNTIME.md#durable-save-slots); a dedicated human save window and typed C# save command are not implemented yet.

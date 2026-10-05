@@ -2,7 +2,7 @@
 
 Poima is an experimental 3D game engine designed for humans and development agents. Its desktop editor and CLI are first-class interfaces to one native world service: visual editing, direct manipulation and structured automation share the same operations. Headless builds support automation and deployment without the editor.
 
-**Current checkpoint: 0.0.36, early development.** Working authoring, simulation, rendering and packaging systems exist, including static triangle collision, timed animation crossfades, compiled C# game bundles and C# gameplay iteration in the editor. Interfaces and formats can change, and this is not a production-ready engine. See [Status and roadmap](https://github.com/OvershockStudios/poimaengine/wiki/Status-and-Roadmap) before choosing a workflow.
+**Current checkpoint: 0.0.36, early development.** Working authoring, simulation, rendering and packaging systems exist, including static triangle collision, timed animation crossfades, compiled C# game bundles, C# gameplay iteration in the editor and experimental durable save slots. Interfaces and formats can change, and this is not a production-ready engine. See [Status and roadmap](https://github.com/OvershockStudios/poimaengine/wiki/Status-and-Roadmap) before choosing a workflow.
 
 | Start with | What you will find |
 | --- | --- |
@@ -19,6 +19,6 @@ The core and native player use C++20. The renderer uses Vulkan. The Windows desk
 
 Poima does not require a particular AI provider. Codex, Claude and other clients can use its CLI and documented JSON-RPC operations. A complete extensible component SDK and packaged MCP integration remain future work.
 
-This wiki is an introduction and navigation layer. The [repository documentation](https://github.com/OvershockStudios/poimaengine/tree/main/docs), current executable schemas and recorded implementation evidence are the detailed references. Research and roadmap documents also describe systems that have not been built.
+This wiki is an introduction and navigation layer. The [repository documentation](https://github.com/OvershockStudios/poimaengine/tree/main/docs), current executable schemas and recorded implementation evidence are the detailed references. The implementation status distinguishes working systems from unfinished features.
 
 Original Poima code is [Apache-2.0](https://github.com/OvershockStudios/poimaengine/blob/main/LICENSE). Dependencies retain their own licenses and [notices](https://github.com/OvershockStudios/poimaengine/blob/main/THIRD_PARTY_NOTICES.md).
