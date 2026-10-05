@@ -1,6 +1,6 @@
 # Status and roadmap
 
-**Documentation checkpoint: 0.0.30. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
+**Documentation checkpoint: 0.0.31. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
 
 Use the current executable's `capabilities`, command schemas and `world.describe` to determine what a particular build includes. Compile-time options change the available surface.
 
@@ -14,13 +14,17 @@ Use the current executable's `capabilities`, command schemas and `world.describe
 - Optional direct-path/HRTF acoustics, sound events and native-player audio output.
 - Experimental C# gameplay with the documented reload and state contracts.
 - Portable project manifests and validated native game bundles.
-- Optional desktop panels, typed editing, Scene navigation, transform gizmos and saved layouts. Real-time Play/Pause/Step, keyboard/mouse Game-view controls and typed sky/environment editing are implemented.
+- Desktop editor with independent dockable Scene and Game views, typed editing, Scene navigation, transform gizmos and saved layouts. Real-time Play/Pause/Step, keyboard/mouse Game-view controls and typed sky/environment editing are implemented. The editor and CLI are first-class interfaces; headless builds remain supported.
 
 Each subsystem has explicit constraints. For example, editor gamepad input and audio output remain unfinished, and animation does not include a complete blending, retargeting or IK system.
 
 ## Still planned or unfinished
 
-Advanced GI, temporal upscaling and frame generation; comprehensive water, weather and seasons; multiplayer; Unity scene/prefab conversion; production VFX and game UI frameworks; a complete gameplay/component SDK; public game saves; console backends; production managed-code shipping; and large-project scheduling/performance qualification.
+- **Core tools:** CPU/GPU/memory profiling, repeatable benchmarks, Git/GitHub integration and a live preferences inspector.
+- **Editor workflows:** component isolation/search/copy-paste, focused tabs and favorites, folder/hierarchy organization, fullscreen panels, smooth navigation, breadcrumbs/history/context locking, hover/overlap selection, and Scene orientation/camera/light controls.
+- **Physics and gameplay:** accurate mesh collision and weapon queries preserving openings, a complete gameplay/component SDK, and public game saves.
+- **Graphics and worlds:** advanced GI, temporal upscaling/frame generation, comprehensive water/weather/seasons, production VFX and game UI frameworks.
+- **Content and deployment:** Unity scene/prefab conversion, multiplayer, console backends, production managed-code shipping, and large-project scheduling/performance qualification.
 
 This is a direction, not a release schedule or a claim of superiority over other engines. Research papers and architecture proposals inform experiments; acceptance requires implemented behavior and representative tests.
 

@@ -1,18 +1,18 @@
 # Poima Engine
 
-Poima is an experimental 3D game engine with a native, headless authoring core. Humans and development agents work through the same world service; an optional desktop editor provides visual editing and inspection.
+Poima is an experimental 3D game engine designed for humans and development agents. Its desktop editor and CLI are first-class interfaces to one native world service: visual editing, direct manipulation and structured automation share the same operations. Headless builds support automation and deployment without the editor.
 
-**Current checkpoint: 0.0.28, early development.** Working authoring, simulation, rendering and packaging systems exist. Interfaces and formats can change, and this is not a production-ready engine. See [Status and roadmap](https://github.com/OvershockStudios/poimaengine/wiki/Status-and-Roadmap) before choosing a workflow.
+**Current checkpoint: 0.0.31, early development.** Working authoring, simulation, rendering and packaging systems exist. Interfaces and formats can change, and this is not a production-ready engine. See [Status and roadmap](https://github.com/OvershockStudios/poimaengine/wiki/Status-and-Roadmap) before choosing a workflow.
 
 | Start with | What you will find |
 | --- | --- |
 | [Getting started](https://github.com/OvershockStudios/poimaengine/wiki/Getting-Started) | The smallest build, a starter project, and optional features. |
 | [Desktop editor](https://github.com/OvershockStudios/poimaengine/wiki/Desktop-Editor) | Windows editor setup, Scene controls, guarded editing and Play/Game preview. |
 | [Agent workflow](https://github.com/OvershockStudios/poimaengine/wiki/Agent-Workflow) | Schema discovery, shared sessions, atomic edits and rendered observations. |
-| [Architecture](https://github.com/OvershockStudios/poimaengine/wiki/Architecture) | The native service, runtime, renderer and optional frontends. |
+| [Architecture](https://github.com/OvershockStudios/poimaengine/wiki/Architecture) | The native service, runtime, renderer and editor. |
 | [Contributing](https://github.com/OvershockStudios/poimaengine/wiki/Contributing) | Development setup, verification and review expectations. |
 
-The core and native player use C++20. The renderer uses Vulkan. The optional Windows desktop uses C#/Avalonia with a native Vulkan viewport. C# gameplay is a separate, experimental runtime integration; it is not required for native headless authoring.
+The core and native player use C++20. The renderer uses Vulkan. The Windows desktop uses C#/Avalonia with independent native Vulkan Scene and Game views. C# gameplay is a separate, experimental runtime integration; it is not required for native headless authoring.
 
 Poima does not require a particular AI provider. Codex, Claude and other clients can use its CLI and documented JSON-RPC operations. A complete extensible component SDK and packaged MCP integration remain future work.
 

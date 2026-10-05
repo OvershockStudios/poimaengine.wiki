@@ -1,6 +1,6 @@
 # Desktop editor
 
-The optional Windows desktop is a C#/Avalonia frontend over the same native world service used by agents. It has a native Vulkan Scene/Game viewport, dockable panels and separate floating windows. Its familiar layout does not imply Unity feature parity or Unity project compatibility.
+The Windows desktop editor and CLI are first-class Poima authoring interfaces. The C#/Avalonia editor uses the same native world service as development agents, with independent Vulkan Scene and Game views, dockable panels and floating windows. Its familiar layout does not imply Unity feature parity or Unity project compatibility.
 
 ## Build and launch
 
@@ -23,7 +23,7 @@ Packaging restores locked frontend dependencies and includes the .NET runtime. V
 - **Scene:** right-drag to look, right button plus W/A/S/D to fly, middle-drag to pan, Alt-left-drag to orbit, wheel to dolly, and F to frame the selection.
 - **Transforms:** W/E/R select Move/Rotate/Scale outside fly mode. Drag an axis handle; release commits one undoable edit. Escape cancels. Ctrl enables snapping.
 - **Project:** browse files, import supported glTF/GLB assets, inspect cooked models and instantiate them.
-- **Window:** reset the layout or save/restore dock arrangements. Layout preferences are separate from world content.
+- **Window:** choose **Modified Tall layout** or **Modified Tall with Scene and Game**, and save/restore dock arrangements. The default places Scene/Game tabs on the left, Hierarchy and Inspector at the upper right, and Project/Console below them. The split variant displays Scene above Game; either panel can float separately. Layout preferences are separate from world content. Existing saved layouts retain their arrangement, with Game inserted next to Scene when migrating the previous format.
 
 Single selection is supported. Multiselect, drag-and-drop imports and complete animation/VFX authoring interfaces are unfinished. Some components use a clearly labeled JSON Inspector fallback.
 
@@ -37,7 +37,7 @@ Older worlds retain their background. For an existing environment without a sky,
 
 **Play** starts the fixed-step native simulation. **Pause/Resume**, **Step** and **Stop** control it; Stop discards runtime changes and preserves authoring. Local authoring requires stopping simulation.
 
-**Game** displays a Camera entity using the same world/runtime. **Scene** restores the free inspection camera. Game suppresses Scene navigation, picking and gizmos. During Play, click a CharacterController's camera view to engage keyboard/mouse controls; Escape or Tab releases them. Default bindings are W/A/S/D, Space to jump, E to use and relative mouse look. The Game toolbar's input-profile icon loads custom bindings. Focus loss, Pause, changing view or detachment clears held input; Resume requires a fresh click.
+**Game** displays a Camera entity while **Scene** retains its independent free inspection camera. Both can remain visible and share one simulation clock. Game has no Scene navigation, picking or gizmos. A missing Game camera shows a placeholder while Scene remains usable. During Play, click a CharacterController's camera view to engage keyboard/mouse controls; Escape or Tab releases them. Default bindings are W/A/S/D, Space to jump, E to use and relative mouse look. The Game toolbar's input-profile icon loads custom bindings. Focus loss, Pause, changing the Game camera, resizing or Game detachment clears held input; Resume requires a fresh click.
 
 Editor gamepad input and audio output remain unfinished. The separate [native player](https://github.com/OvershockStudios/poimaengine/blob/main/docs/PLAYER.md) supplies those paths. Automated editor tests use targeted HWND messages and synthetic relative motion; physical raw-mouse feel and cursor confinement require separate hardware qualification.
 

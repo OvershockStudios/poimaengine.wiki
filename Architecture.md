@@ -1,6 +1,6 @@
 # Architecture
 
-Poima is organized around a native service shared by human and agent clients. A GUI is optional; core operations do not depend on widget automation.
+Poima is organized around a native service shared by human and agent clients. The editor and CLI are first-class interfaces to this service. Headless operation is a deployment choice; core operations do not depend on widget automation.
 
 | Layer | Responsibility |
 | --- | --- |
@@ -9,7 +9,7 @@ Poima is organized around a native service shared by human and agent clients. A 
 | Optional runtime | A frozen authored baseline, fixed 60 Hz simulation, physics, animation and guarded runtime commands. |
 | Presentation snapshots | Immutable scene data prepared from authored or runtime state for rendering and observation. |
 | Vulkan renderer | Geometry, materials, lights, shadows, skinning and native viewport/capture output. |
-| Optional desktop | Human controls, transient Inspector drafts and layout preferences over the shared native service. |
+| Desktop editor | Human controls, transient Inspector drafts and layout preferences over the shared native service. |
 
 ## Three kinds of state
 
@@ -21,7 +21,7 @@ Poima is organized around a native service shared by human and agent clients. A 
 
 ## Technology choices in the current implementation
 
-The native core uses C++20. Optional Jolt and EnTT integration supplies the current physics/runtime implementation. Rendering uses Vulkan through NVRHI with SDL window/platform integration. The Windows desktop uses C#/Avalonia and a native bridge hosting the Vulkan viewport in an externally owned child window.
+The native core uses C++20. Optional Jolt and EnTT integration supplies the current physics/runtime implementation. Rendering uses Vulkan through NVRHI with SDL window/platform integration. The Windows desktop uses C#/Avalonia and a native bridge hosting independent Vulkan Scene and Game views in separate child windows.
 
 C# gameplay is optional and separate from the GUI. Its current CoreCLR integration and compatible-field reload behavior are experimental; production Native AOT and console deployment are not finished. Native headless authoring has no .NET requirement.
 
