@@ -23,7 +23,7 @@ Poima is organized around a native service shared by human and agent clients. Th
 
 The native core uses C++20. Optional Jolt and EnTT integration supplies the current physics/runtime implementation. Rendering uses Vulkan through NVRHI with SDL window/platform integration. The Windows desktop uses C#/Avalonia and a native bridge hosting independent Vulkan Scene and Game views in separate child windows.
 
-C# gameplay is optional and separate from the GUI. Its current CoreCLR integration and compatible-field reload behavior are experimental; production Native AOT and console deployment are not finished. Native headless authoring has no .NET requirement.
+C# gameplay is optional and separate from the GUI. CoreCLR supplies compatible-field development reloads. The [Native AOT route](https://github.com/OvershockStudios/poimaengine/wiki/Native-Gameplay) compiles a statically bound game module for Linux/Windows and packages it through manifest v2. Native modules stay loaded for their player process; clean-machine production and console deployment remain unqualified. Native headless authoring has no .NET requirement.
 
 Core mutations, transport dispatch and desktop drawing are serialized on their owning thread. Snapshot preparation, imports and GPU waits can stall that thread. Shared access is an API ownership model, not a promise of unlimited parallelism or large-project responsiveness.
 

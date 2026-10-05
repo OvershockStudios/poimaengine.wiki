@@ -1,6 +1,6 @@
 # Status and roadmap
 
-**Documentation checkpoint: 0.0.34. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
+**Documentation checkpoint: 0.0.35. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
 
 Use the current executable's `capabilities`, command schemas and `world.describe` to determine what a particular build includes. Compile-time options change the available surface.
 
@@ -12,7 +12,7 @@ Use the current executable's `capabilities`, command schemas and `world.describe
 - Optional fixed-step physics, capsule locomotion, kinematic interactions and runtime animation with timed crossfades. Explicit static triangle collision preserves geometric openings and reports source triangle IDs in native/JSON ray queries; see [Mesh collision](https://github.com/OvershockStudios/poimaengine/wiki/Mesh-Collision).
 - Native player input, keyboard/mouse/gamepad profiles and scripted replay.
 - Optional direct-path/HRTF acoustics, sound events and native-player audio output.
-- Experimental C# gameplay with the documented reload and state contracts.
+- C# gameplay with compatible CoreCLR development reloads and a bounded Native AOT route for Linux/Windows compiled game libraries.
 - Portable project manifests and validated native game bundles.
 - Desktop editor with independent dockable Scene and Game views, typed editing, Scene navigation, transform gizmos and saved layouts. Real-time Play/Pause/Step, keyboard/mouse Game-view controls and typed sky/environment editing are implemented. The editor and CLI are first-class interfaces; headless builds remain supported.
 
@@ -24,7 +24,7 @@ Each subsystem has explicit constraints. For example, editor gamepad input and a
 - **Editor workflows:** component isolation/search/copy-paste, focused tabs and favorites, folder/hierarchy organization, fullscreen panels, smooth navigation, breadcrumbs/history/context locking, hover/overlap selection, and Scene orientation/camera/light controls.
 - **Physics and gameplay:** moving/deforming mesh collision, separate movement/weapon-query shapes, texture-cutout masks and projectile sweeps, a complete gameplay/component SDK, and public game saves.
 - **Graphics and worlds:** advanced GI, temporal upscaling/frame generation, comprehensive water/weather/seasons, production VFX and game UI frameworks.
-- **Content and deployment:** Unity scene/prefab conversion, multiplayer, console backends, production managed-code shipping, and large-project scheduling/performance qualification.
+- **Content and deployment:** Unity scene/prefab conversion, multiplayer, console backends, clean-machine and production deployment qualification, and large-project scheduling/performance qualification.
 
 This is a direction, not a release schedule or a claim of superiority over other engines. Research papers and architecture proposals inform experiments; acceptance requires implemented behavior and representative tests.
 
@@ -41,3 +41,5 @@ The [implementation status](https://github.com/OvershockStudios/poimaengine/blob
 The Linux headless checks cover the dependency-free configuration. Hosted CI is not currently configured. Windows GPU and desktop checks run separately. Current tests do not qualify every driver, multi-display setup, console, installer or production workload.
 
 Detailed implementation contracts and recorded validation remain in the public repository.
+
+The [0.0.35 checkpoint](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-native-gameplay.json) records native C# execution and CoreCLR/native comparisons on Linux and Windows, a CoreCLR-disabled Linux build, a relocated 480-tick Windows game replay, and the final packaged editor passing 232 actions with an inspected screenshot. An earlier GUI run lost capture during concurrent Windows tests; the unchanged isolated rerun passed, with external interference remaining an inference. These fixtures do not establish production performance or clean-machine compatibility.

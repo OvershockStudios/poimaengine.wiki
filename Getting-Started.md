@@ -46,6 +46,6 @@ Use the returned schemas and revision when constructing edits. Do not assume a s
 | An agent and editor sharing one world | Follow [Agent workflow](https://github.com/OvershockStudios/poimaengine/wiki/Agent-Workflow). |
 | Import a model | Read the supported [glTF/GLB asset contract](https://github.com/OvershockStudios/poimaengine/blob/main/docs/ASSETS.md). |
 | Launch or export a native game | Read [projects and game bundles](https://github.com/OvershockStudios/poimaengine/blob/main/docs/PROJECTS.md). |
-| C# gameplay | Read the separate [managed gameplay setup](https://github.com/OvershockStudios/poimaengine/blob/main/docs/MANAGED_GAMEPLAY.md). |
+| C# gameplay | [CoreCLR development setup](https://github.com/OvershockStudios/poimaengine/blob/main/docs/MANAGED_GAMEPLAY.md) and [native game publication](https://github.com/OvershockStudios/poimaengine/wiki/Native-Gameplay). |
 
 A game bundle uses an installed runtime with the exact matching engine version and required features. A headless authoring executable alone is not a graphics-enabled game runtime. Export tests do not establish clean-machine installer or console qualification.
