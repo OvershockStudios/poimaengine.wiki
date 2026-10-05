@@ -34,6 +34,6 @@ The [implementation status](https://github.com/OvershockStudios/poimaengine/blob
 - Small-fixture correctness from frame-time, memory and game-scale performance.
 - Local build success from a remotely completed CI run or clean-machine distribution test.
 
-The Linux headless CI workflow is intentionally narrow. Windows GPU and desktop checks run separately. Current tests do not qualify every driver, multi-display setup, console, installer or production workload.
+The Linux headless checks cover the dependency-free configuration. Hosted CI is not currently configured. Windows GPU and desktop checks run separately. Current tests do not qualify every driver, multi-display setup, console, installer or production workload.
 
 See [contributing](https://github.com/OvershockStudios/poimaengine/wiki/Contributing) for ways to help close specific gaps. Detailed implementation contracts remain in the public repository.
