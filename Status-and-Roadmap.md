@@ -1,6 +1,6 @@
 # Status and roadmap
 
-**Documentation checkpoint: 0.0.31. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
+**Documentation checkpoint: 0.0.32. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
 
 Use the current executable's `capabilities`, command schemas and `world.describe` to determine what a particular build includes. Compile-time options change the available surface.
 
@@ -9,7 +9,7 @@ Use the current executable's `capabilities`, command schemas and `world.describe
 - Persistent world authoring, typed built-in components, guarded transactions, undo/redo and shared local sessions.
 - glTF/GLB import, editable hierarchies, cooked models/textures/audio and material authoring.
 - Vulkan geometry, direct lighting, procedural sky, shadow maps, texture/normal maps, culling, MSAA and GPU skinning.
-- Optional fixed-step physics, capsule locomotion, kinematic interactions and runtime animation.
+- Optional fixed-step physics, capsule locomotion, kinematic interactions and runtime animation. Explicit static triangle collision preserves geometric openings and reports source triangle IDs in native/JSON ray queries; see [Mesh collision](https://github.com/OvershockStudios/poimaengine/wiki/Mesh-Collision).
 - Native player input, keyboard/mouse/gamepad profiles and scripted replay.
 - Optional direct-path/HRTF acoustics, sound events and native-player audio output.
 - Experimental C# gameplay with the documented reload and state contracts.
@@ -22,7 +22,7 @@ Each subsystem has explicit constraints. For example, editor gamepad input and a
 
 - **Core tools:** CPU/GPU/memory profiling, repeatable benchmarks, Git/GitHub integration and a live preferences inspector.
 - **Editor workflows:** component isolation/search/copy-paste, focused tabs and favorites, folder/hierarchy organization, fullscreen panels, smooth navigation, breadcrumbs/history/context locking, hover/overlap selection, and Scene orientation/camera/light controls.
-- **Physics and gameplay:** accurate mesh collision and weapon queries preserving openings, a complete gameplay/component SDK, and public game saves.
+- **Physics and gameplay:** moving/deforming mesh collision, separate movement/weapon-query shapes, texture-cutout masks and projectile sweeps, a complete gameplay/component SDK, and public game saves.
 - **Graphics and worlds:** advanced GI, temporal upscaling/frame generation, comprehensive water/weather/seasons, production VFX and game UI frameworks.
 - **Content and deployment:** Unity scene/prefab conversion, multiplayer, console backends, production managed-code shipping, and large-project scheduling/performance qualification.
 

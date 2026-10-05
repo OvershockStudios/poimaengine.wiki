@@ -2,7 +2,7 @@
 
 Poima is an experimental 3D game engine designed for humans and development agents. Its desktop editor and CLI are first-class interfaces to one native world service: visual editing, direct manipulation and structured automation share the same operations. Headless builds support automation and deployment without the editor.
 
-**Current checkpoint: 0.0.31, early development.** Working authoring, simulation, rendering and packaging systems exist. Interfaces and formats can change, and this is not a production-ready engine. See [Status and roadmap](https://github.com/OvershockStudios/poimaengine/wiki/Status-and-Roadmap) before choosing a workflow.
+**Current checkpoint: 0.0.32, early development.** Working authoring, simulation, rendering and packaging systems exist, now including explicit static triangle collision. Interfaces and formats can change, and this is not a production-ready engine. See [Status and roadmap](https://github.com/OvershockStudios/poimaengine/wiki/Status-and-Roadmap) before choosing a workflow.
 
 | Start with | What you will find |
 | --- | --- |
@@ -10,6 +10,7 @@ Poima is an experimental 3D game engine designed for humans and development agen
 | [Desktop editor](https://github.com/OvershockStudios/poimaengine/wiki/Desktop-Editor) | Windows editor setup, Scene controls, guarded editing and Play/Game preview. |
 | [Agent workflow](https://github.com/OvershockStudios/poimaengine/wiki/Agent-Workflow) | Schema discovery, shared sessions, atomic edits and rendered observations. |
 | [Architecture](https://github.com/OvershockStudios/poimaengine/wiki/Architecture) | The native service, runtime, renderer and editor. |
+| [Mesh collision](https://github.com/OvershockStudios/poimaengine/wiki/Mesh-Collision) | Static collision preserving geometric openings, Inspector authoring and query limits. |
 | [Contributing](https://github.com/OvershockStudios/poimaengine/wiki/Contributing) | Development setup, verification and review expectations. |
 
 The core and native player use C++20. The renderer uses Vulkan. The Windows desktop uses C#/Avalonia with independent native Vulkan Scene and Game views. C# gameplay is a separate, experimental runtime integration; it is not required for native headless authoring.

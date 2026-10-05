@@ -27,6 +27,12 @@ Packaging restores locked frontend dependencies and includes the .NET runtime. V
 
 Single selection is supported. Multiselect, drag-and-drop imports and complete animation/VFX authoring interfaces are unfinished. Some components use a clearly labeled JSON Inspector fallback.
 
+## Static mesh collision
+
+Expand an imported object's **StaticMesh** section and choose **Add static collision**. This creates a separate `MeshCollider` reference in one undoable edit. Its Inspector exposes the collision asset, primitive index, friction and restitution; **Remove collision** removes it. Stop playback and apply or reload existing drafts before attaching or removing collision.
+
+Real holes remain open because collision uses triangles rather than a convex hull. The current implementation is static: contacts use front-face winding, while rays hit both sides. Transparent texture pixels do not remove triangles. See [Mesh collision](https://github.com/OvershockStudios/poimaengine/wiki/Mesh-Collision) for geometry, transform and export limits.
+
 ## Default sky
 
 New projects include an editable procedural sky and directional Sun. **GameObject → Environment and Sky** adds the same setup to an existing scene or selects its existing environment. The Environment Inspector controls ambient fill, exposure, sky colors, horizon falloff, Sun selection and disk size/brightness. Apply commits the draft; Undo restores the previous state. Rotate the Sun to move its disk and direct illumination.
