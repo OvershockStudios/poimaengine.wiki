@@ -48,3 +48,9 @@ Older worlds retain their background. For an existing environment without a sky,
 Editor gamepad input and audio output remain unfinished. The separate [native player](https://github.com/OvershockStudios/poimaengine/blob/main/docs/PLAYER.md) supplies those paths. Automated editor tests use targeted HWND messages and synthetic relative motion; physical raw-mouse feel and cursor confinement require separate hardware qualification.
 
 The older [ImGui frontend](https://github.com/OvershockStudios/poimaengine/blob/main/docs/EDITOR.md) remains a separate optional prototype. Its controls and qualification results should not be assumed to apply to Avalonia.
+
+## Animation controls
+
+Select an imported rig to edit its initial named clip, time, speed, looping and playing state with the usual Apply/Undo workflow. During Play, a separate live panel shows destination playback and transition progress. Pause, load the current state, then seek/hold, play or crossfade to another clip. Each labeled action advances the whole simulation by one tick and leaves authored settings untouched.
+
+Live commands use the observed session/tick. Reload live state after stepping or external changes; stale commands reject without overwriting their fields. Dirty authored drafts also block submission. See [Animation](https://github.com/OvershockStudios/poimaengine/wiki/Animation) for the transition contract and current limits.
