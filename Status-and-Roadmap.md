@@ -36,4 +36,4 @@ The [implementation status](https://github.com/OvershockStudios/poimaengine/blob
 
 The Linux headless CI workflow is intentionally narrow. Windows GPU and desktop checks run separately. Current tests do not qualify every driver, multi-display setup, console, installer or production workload.
 
-See [contributing](https://github.com/OvershockStudios/poimaengine/wiki/Contributing) for ways to help close specific gaps. Detailed implementation contracts remain in the public repository; unpublished planning and research are not part of this wiki.
+See [contributing](https://github.com/OvershockStudios/poimaengine/wiki/Contributing) for ways to help close specific gaps. Detailed implementation contracts remain in the public repository.
