@@ -31,6 +31,8 @@ Single selection is supported. Multiselect, drag-and-drop imports and complete a
 
 **Play** starts the fixed-step native simulation. **Pause/Resume**, **Step** and **Stop** control it; Stop discards runtime changes and preserves authoring. Local authoring requires stopping simulation.
 
-**Game** previews a Camera entity using the same world/runtime. **Scene** restores the free inspection camera. Game suppresses Scene navigation, picking and gizmos. It currently previews physics and animation; editor gameplay device input and audio output are not connected. Use the separate [native player](https://github.com/OvershockStudios/poimaengine/blob/main/docs/PLAYER.md) for that path.
+**Game** displays a Camera entity using the same world/runtime. **Scene** restores the free inspection camera. Game suppresses Scene navigation, picking and gizmos. During Play, click a CharacterController's camera view to engage keyboard/mouse controls; Escape or Tab releases them. Default bindings are W/A/S/D, Space to jump, E to use and relative mouse look. The Game toolbar's input-profile icon loads custom bindings. Focus loss, Pause, changing view or detachment clears held input; Resume requires a fresh click.
+
+Editor gamepad input and audio output remain unfinished. The separate [native player](https://github.com/OvershockStudios/poimaengine/blob/main/docs/PLAYER.md) supplies those paths. Automated editor tests use targeted HWND messages and synthetic relative motion; physical raw-mouse feel and cursor confinement require separate hardware qualification.
 
 The older [ImGui frontend](https://github.com/OvershockStudios/poimaengine/blob/main/docs/EDITOR.md) remains a separate optional prototype. Its controls and qualification results should not be assumed to apply to Avalonia.
