@@ -2,7 +2,7 @@
 
 Poima is an experimental 3D game engine designed for humans and development agents. Its desktop editor and CLI are first-class interfaces to one native world service: visual editing, direct manipulation and structured automation share the same operations. Headless builds support automation and deployment without the editor.
 
-**Current checkpoint: 0.0.38, early development.** Working authoring, simulation, rendering and packaging systems exist, including static triangle collision, timed animation crossfades, compiled C# game bundles, C# gameplay iteration, native-owned custom scalar components and experimental durable save slots. Interfaces and formats can change, and this is not a production-ready engine. See [Status and roadmap](https://github.com/OvershockStudios/poimaengine/wiki/Status-and-Roadmap) before choosing a workflow.
+**Current checkpoint: 0.0.39, early development.** Working authoring, simulation, rendering and packaging systems exist, including static triangle collision, timed animation crossfades, compiled C# game bundles, C# gameplay iteration, native-owned custom scalar components and experimental durable save slots. Interfaces and formats can change, and this is not a production-ready engine. See [Status and roadmap](https://github.com/OvershockStudios/poimaengine/wiki/Status-and-Roadmap) before choosing a workflow.
 
 | Start with | What you will find |
 | --- | --- |
