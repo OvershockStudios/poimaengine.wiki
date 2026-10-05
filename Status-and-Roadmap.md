@@ -14,6 +14,7 @@ Use the current executable's `capabilities`, command schemas and `world.describe
 - Optional direct-path/HRTF acoustics, sound events and native-player audio output.
 - C# gameplay with session-configured editor Play, typed live fields, compatible CoreCLR development reloads and a bounded Native AOT route for Linux/Windows compiled game libraries.
 - Portable project manifests and validated native game bundles.
+- [Native profiling](https://github.com/OvershockStudios/poimaengine/blob/main/docs/PROFILER.md): bounded session captures, an editor CPU timeline, subsystem summaries, separate GPU duration samples and trace export.
 - Experimental native save slots with guarded writes, persisted retries and staged restoration of supported physics, animation, sound and typed gameplay state. Explicit corruption recovery preserves a prior valid generation and failed data. CLI, editor service operations and a human Save/Load window are implemented. Typed gameplay save/load requests use the same owner at a post-batch boundary. General migrations and asynchronous saves remain unfinished.
 - Desktop editor with independent dockable Scene and Game views, typed editing, Scene navigation, transform gizmos and saved layouts. Real-time Play/Pause/Step, keyboard/mouse Game-view controls and typed sky/environment editing are implemented. The editor and CLI are first-class interfaces; headless builds remain supported.
 
@@ -21,7 +22,7 @@ Each subsystem has explicit constraints. For example, editor gamepad input and a
 
 ## Still planned or unfinished
 
-- **Core tools:** CPU/GPU/memory profiling, repeatable benchmarks, Git/GitHub integration and a live preferences inspector.
+- **Core tools:** full memory/allocation and worker-thread profiling, GPU clock correlation, sustained benchmarks, Git/GitHub integration and a live preferences inspector.
 - **Editor workflows:** component isolation/search/copy-paste, focused tabs and favorites, folder/hierarchy organization, fullscreen panels, smooth navigation, breadcrumbs/history/context locking, hover/overlap selection, and Scene orientation/camera/light controls.
 - **Physics and gameplay:** moving/deforming mesh collision, separate movement/weapon-query shapes, texture-cutout masks and projectile sweeps, a complete gameplay/component SDK, and a complete public game-save workflow.
 - **Graphics and worlds:** advanced GI, temporal upscaling/frame generation, comprehensive water/weather/seasons, production VFX and game UI frameworks.
@@ -54,3 +55,5 @@ The [save-slot service](https://github.com/OvershockStudios/poimaengine/blob/mai
 The [editor Save/Load window](https://github.com/OvershockStudios/poimaengine/blob/main/docs/EDITOR_SAVES.md) uses explicit folder/slot observations, retained failed-operation retries and deliberate recovery choices. Fresh-process C# restoration, close guards and the unchanged authored scene are qualified through actual controls: 129 actions on each Windows GPU, plus the full 232-action editor regression and four restart actions. [Editor save evidence](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-editor-saves.json) distinguishes attached-window renders from unavailable OS screenshots.
 
 The [gameplay save checkpoint](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-gameplay-save-requests.json) adds real C# requests, post-batch storage and safe player replacement. CoreCLR and Native AOT pass on both OSes, with a separate native-only Linux run. Final-package qualification covers the full editor regression, Save/Load controls, automatic playback and a relocated compiled game. All 42 runtime and 34 authoring-only Linux suites pass. Services ABI 4 requires rebuilding gameplay artifacts. Storage remains synchronous; fixed-entity snapshots do not provide general object migrations.
+
+The [native profiler checkpoint](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-native-profiler.json) qualifies guarded shared captures, native phase attribution and a human CPU timeline. The final editor passes 43 profiler actions and its 232-action regression plus four restart actions; both laptop GPUs preserve exact pixels and replay state with profiling enabled. All 45 runtime and 37 authoring-only Linux suites pass. Short paired overhead measurements retain noisy tails and do not establish whole-game performance.

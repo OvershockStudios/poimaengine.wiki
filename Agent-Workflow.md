@@ -60,3 +60,7 @@ Read the exact [world protocol](https://github.com/OvershockStudios/poimaengine/
 ## Save and restore runtime state
 
 The native service exposes `save.status`, `save.configure`, `save.inspect`, `save.write` and `save.load` through the same CLI and editor connection. Writes carry slot/configuration/runtime guards and durable retry IDs. Loads stage a candidate and replace the runtime under a fresh session ID without changing authored edits. Editor playback must be paused for save mutations. See the [complete contract and examples](https://github.com/OvershockStudios/poimaengine/blob/main/docs/RUNTIME.md#durable-save-slots); the [human Save/Load window](https://github.com/OvershockStudios/poimaengine/blob/main/docs/EDITOR_SAVES.md) shares these operations. [Typed C# requests](https://github.com/OvershockStudios/poimaengine/blob/main/docs/GAMEPLAY_SAVES.md) execute after a committed simulation batch. `runtime.save.status/result` expose memory-only operation state; `runtime.step` distinguishes source and current sessions after a load.
+
+## Shared profiling
+
+`profiler.start`, `stop`, `status`, `events`, `summary` and `export` inspect the same bounded native capture as Window → Profiler. IDs guard against stale replacement; paging and export read a sealed capture. CPU spans retain failed/rolled-back work, while GPU durations remain separate observations. [Contract and limits](https://github.com/OvershockStudios/poimaengine/blob/main/docs/PROFILER.md).
