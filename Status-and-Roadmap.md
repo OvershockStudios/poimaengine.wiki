@@ -14,6 +14,7 @@ Use the current executable's `capabilities`, command schemas and `world.describe
 - Optional direct-path/HRTF acoustics, sound events and native-player audio output.
 - C# gameplay with session-configured editor Play, typed live fields, compatible CoreCLR development reloads and a bounded Native AOT route for Linux/Windows compiled game libraries.
 - Portable project manifests and validated native game bundles.
+- Experimental C++ logical runtime snapshots with staged restoration of supported physics, animation, sound and typed gameplay state. This is a foundation for game saves; durable slots and CLI/C#/editor save workflows are not implemented.
 - Desktop editor with independent dockable Scene and Game views, typed editing, Scene navigation, transform gizmos and saved layouts. Real-time Play/Pause/Step, keyboard/mouse Game-view controls and typed sky/environment editing are implemented. The editor and CLI are first-class interfaces; headless builds remain supported.
 
 Each subsystem has explicit constraints. For example, editor gamepad input and audio output remain unfinished, and animation does not yet include masked/additive layers, blend spaces, retargeting, IK or root motion. Crossfade interruption retains the current pose but does not guarantee continuous velocity or foot locking.
@@ -22,7 +23,7 @@ Each subsystem has explicit constraints. For example, editor gamepad input and a
 
 - **Core tools:** CPU/GPU/memory profiling, repeatable benchmarks, Git/GitHub integration and a live preferences inspector.
 - **Editor workflows:** component isolation/search/copy-paste, focused tabs and favorites, folder/hierarchy organization, fullscreen panels, smooth navigation, breadcrumbs/history/context locking, hover/overlap selection, and Scene orientation/camera/light controls.
-- **Physics and gameplay:** moving/deforming mesh collision, separate movement/weapon-query shapes, texture-cutout masks and projectile sweeps, a complete gameplay/component SDK, and public game saves.
+- **Physics and gameplay:** moving/deforming mesh collision, separate movement/weapon-query shapes, texture-cutout masks and projectile sweeps, a complete gameplay/component SDK, and a complete public game-save workflow.
 - **Graphics and worlds:** advanced GI, temporal upscaling/frame generation, comprehensive water/weather/seasons, production VFX and game UI frameworks.
 - **Content and deployment:** Unity scene/prefab conversion, multiplayer, console backends, clean-machine and production deployment qualification, and large-project scheduling/performance qualification.
 
@@ -45,3 +46,5 @@ Detailed implementation contracts and recorded validation remain in the public r
 The [0.0.35 checkpoint](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-native-gameplay.json) records native C# execution and CoreCLR/native comparisons on Linux and Windows, a CoreCLR-disabled Linux build, a relocated 480-tick Windows game replay, and the final packaged editor passing 232 actions with an inspected screenshot. An earlier GUI run lost capture during concurrent Windows tests; the unchanged isolated rerun passed, with external interference remaining an inference. These fixtures do not establish production performance or clean-machine compatibility.
 
 The [0.0.36 checkpoint](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-editor-gameplay.json) records session-configured C# editor Play, guarded typed fields and compatible assembly reload. Eight native Windows groups, 192 focused GUI actions with 100 reloads, the 232-action editor regression, and 33 runtime/28 authoring-only Linux suites passed. Readable control-content renders were inspected; the locked Windows session prevented OS screenshots. Compilation remains external and launch profiles remain session-local.
+
+The [runtime snapshot foundation](https://github.com/OvershockStudios/poimaengine/blob/main/docs/RUNTIME.md#portable-runtime-snapshot-foundation) qualifies native logical state on Linux and Windows, with separate CoreCLR/Native AOT continuation and repeated-restoration checks. A small checked-in fixture also restores across OS boundaries. This does not qualify arbitrary cross-platform physics trajectories, durable file commits or full-game save compatibility. [Recorded evidence](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-runtime-snapshot.json).
