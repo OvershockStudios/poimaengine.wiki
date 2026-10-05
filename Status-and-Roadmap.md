@@ -1,18 +1,19 @@
 # Status and roadmap
 
-**Documentation checkpoint: 0.0.36. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
+**Documentation checkpoint: 0.0.37. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
 
 Use the current executable's `capabilities`, command schemas and `world.describe` to determine what a particular build includes. Compile-time options change the available surface.
 
 ## Implemented, with bounded scope
 
-- Persistent world authoring, typed built-in components, guarded transactions, undo/redo and shared local sessions.
+- Persistent world authoring, typed built-in and custom scalar components, guarded transactions, undo/redo and shared local sessions.
 - glTF/GLB import, editable hierarchies, cooked models/textures/audio and material authoring.
 - Vulkan geometry, direct lighting, procedural sky, shadow maps, texture/normal maps, culling, MSAA and GPU skinning.
 - Optional fixed-step physics, capsule locomotion, kinematic interactions and runtime animation with timed crossfades. Explicit static triangle collision preserves geometric openings and reports source triangle IDs in native/JSON ray queries; see [Mesh collision](https://github.com/OvershockStudios/poimaengine/wiki/Mesh-Collision).
 - Native player input, keyboard/mouse/gamepad profiles and scripted replay.
 - Optional direct-path/HRTF acoustics, sound events and native-player audio output.
 - C# gameplay with session-configured editor Play, typed live fields, compatible CoreCLR development reloads and a bounded Native AOT route for Linux/Windows compiled game libraries.
+- [Custom components](https://github.com/OvershockStudios/poimaengine/wiki/Custom-Components): generated C# codecs, native-owned per-entity scalar data, Inspector authoring and paused edits, compatible reload, rollback and exact-schema saves. Runtime membership is fixed; general migrations and collections remain unfinished.
 - Portable project manifests and validated native game bundles.
 - [Native profiling](https://github.com/OvershockStudios/poimaengine/blob/main/docs/PROFILER.md): bounded session captures, an editor CPU timeline, subsystem summaries, separate GPU duration samples and trace export.
 - Experimental native save slots with guarded writes, persisted retries and staged restoration of supported physics, animation, sound and typed gameplay state. Explicit corruption recovery preserves a prior valid generation and failed data. CLI, editor service operations and a human Save/Load window are implemented. Typed gameplay save/load requests use the same owner at a post-batch boundary. General migrations and asynchronous saves remain unfinished.
@@ -54,6 +55,8 @@ The [save-slot service](https://github.com/OvershockStudios/poimaengine/blob/mai
 
 The [editor Save/Load window](https://github.com/OvershockStudios/poimaengine/blob/main/docs/EDITOR_SAVES.md) uses explicit folder/slot observations, retained failed-operation retries and deliberate recovery choices. Fresh-process C# restoration, close guards and the unchanged authored scene are qualified through actual controls: 129 actions on each Windows GPU, plus the full 232-action editor regression and four restart actions. [Editor save evidence](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-editor-saves.json) distinguishes attached-window renders from unavailable OS screenshots.
 
-The [gameplay save checkpoint](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-gameplay-save-requests.json) adds real C# requests, post-batch storage and safe player replacement. CoreCLR and Native AOT pass on both OSes, with a separate native-only Linux run. Final-package qualification covers the full editor regression, Save/Load controls, automatic playback and a relocated compiled game. All 42 runtime and 34 authoring-only Linux suites pass. Services ABI 4 requires rebuilding gameplay artifacts. Storage remains synchronous; fixed-entity snapshots do not provide general object migrations.
+The [gameplay save checkpoint](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-gameplay-save-requests.json) adds real C# requests, post-batch storage and safe player replacement. CoreCLR and Native AOT pass on both OSes, with a separate native-only Linux run. Final-package qualification covers the full editor regression, Save/Load controls, automatic playback and a relocated compiled game. All 42 runtime and 34 authoring-only Linux suites pass. That checkpoint introduced services ABI 4; current builds use ABI 5 and require matching rebuilt gameplay artifacts. Storage remains synchronous; fixed-entity snapshots do not provide general object migrations.
 
 The [native profiler checkpoint](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-native-profiler.json) qualifies guarded shared captures, native phase attribution and a human CPU timeline. The final editor passes 43 profiler actions and its 232-action regression plus four restart actions; both laptop GPUs preserve exact pixels and replay state with profiling enabled. All 45 runtime and 37 authoring-only Linux suites pass. Short paired overhead measurements retain noisy tails and do not establish whole-game performance.
+
+The [custom component checkpoint](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-custom-components.json) qualifies native-owned scalar C# components, schema transactions, paused Inspector edits, compatible reload, rollback, snapshots and compiled game metadata. All 49 runtime and 40 authoring-only Linux suites pass. Real CoreCLR/Native AOT runs across both OSes cover 1,170 RPCs, with 100 reloads in each CoreCLR run. The final editor passes 133 focused actions on each laptop GPU, 232 general actions plus four restart actions, and 129 Save/Load actions. A relocated 40-file Windows bundle updates components and saves from compiled gameplay. Attached control renders were inspected; Windows was locked, so OS screenshots and physical input remain unqualified. Membership is fixed during Play, and general schema/save migrations remain unfinished.

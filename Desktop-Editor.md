@@ -64,3 +64,7 @@ Live commands use the observed session/tick. Reload live state after stepping or
 ## Runtime saves
 
 Open **Window > Saves** or **File > Runtime saves**. Choose an existing folder, inspect a named slot, then save or load while paused. The tool preserves failed requests for retry, rejects stale observations, and offers explicit corruption recovery. Loading preserves authored edits and restores C# state against its original trusted module. [Workflow and limits](https://github.com/OvershockStudios/poimaengine/blob/main/docs/EDITOR_SAVES.md).
+
+## Custom components
+
+The Inspector imports generated component definitions and attaches declared types to selected objects. Authored edits share transactions and Undo with agents. Paused live edits use a separate draft, guarded by session, tick and component revision. Save/Load observations include that revision, and an unapplied live draft blocks replacement. [Setup and limits](https://github.com/OvershockStudios/poimaengine/wiki/Custom-Components).

@@ -23,6 +23,10 @@ The state/service SDK remains bounded. Arbitrary managed plugin loading, general
 
 `GameContext` exposes typed save/load requests, memory-only results and last-restore metadata. The owner services one request after an atomic batch succeeds; failed batches leave no save writes. Loading replaces the runtime with a fresh epoch, resets player input/audio/timing and preserves authored content. Standalone games configure an existing external folder with `game run --save-root`. [Contract and limits](https://github.com/OvershockStudios/poimaengine/blob/main/docs/GAMEPLAY_SAVES.md).
 
-This extension requires services ABI 4. Rebuild the managed SDK/bridge and republish native libraries; gameplay bundles require a runtime descriptor declaring the matching ABI. Save migrations and asynchronous storage remain unfinished.
+The current SDK requires services ABI 5 (120 bytes), including custom components. Rebuild the managed SDK/bridge and republish native libraries; gameplay bundles require a runtime descriptor declaring the matching ABI. Save migrations and asynchronous storage remain unfinished.
 
 [Gameplay save qualification](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-gameplay-save-requests.json) covers actual native libraries on Linux and Windows, a CoreCLR-disabled engine and a relocated Windows bundle saving outside its immutable files. The test host has .NET installed; this is not clean-machine deployment qualification.
+
+## Custom component data
+
+Generated C# accessors query and edit native-owned scalar components using stable type and field IDs. Native AOT artifacts include a hashed component manifest; project and bundle inspection validate declarations against the entry world before execution. See [Custom components](https://github.com/OvershockStudios/poimaengine/wiki/Custom-Components).
