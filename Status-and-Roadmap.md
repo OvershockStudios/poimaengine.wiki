@@ -1,6 +1,6 @@
 # Status and roadmap
 
-**Documentation checkpoint: 0.0.33. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
+**Documentation checkpoint: 0.0.34. Poima is an early engine prototype.** There is working code beyond a renderer demo, but it is not ready to replace a mature production engine for an arbitrary game.
 
 Use the current executable's `capabilities`, command schemas and `world.describe` to determine what a particular build includes. Compile-time options change the available surface.
 
@@ -16,7 +16,7 @@ Use the current executable's `capabilities`, command schemas and `world.describe
 - Portable project manifests and validated native game bundles.
 - Desktop editor with independent dockable Scene and Game views, typed editing, Scene navigation, transform gizmos and saved layouts. Real-time Play/Pause/Step, keyboard/mouse Game-view controls and typed sky/environment editing are implemented. The editor and CLI are first-class interfaces; headless builds remain supported.
 
-Each subsystem has explicit constraints. For example, editor gamepad input and audio output remain unfinished, and animation does not yet include masked/additive layers, blend spaces, retargeting, IK, root motion or C# playback controls. Crossfade interruption retains the current pose but does not guarantee continuous velocity or foot locking.
+Each subsystem has explicit constraints. For example, editor gamepad input and audio output remain unfinished, and animation does not yet include masked/additive layers, blend spaces, retargeting, IK or root motion. Crossfade interruption retains the current pose but does not guarantee continuous velocity or foot locking.
 
 ## Still planned or unfinished
 

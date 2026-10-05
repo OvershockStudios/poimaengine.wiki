@@ -1,6 +1,6 @@
 # Animation
 
-Poima imports supported glTF rig/clip data into ordinary editable entities, samples fixed-tick native animation and renders it through compute skinning. Version 0.0.33 adds timed crossfades, typed initial-state editing and paused live controls. Direct FBX import and Mixamo workflows remain unqualified.
+Poima imports supported glTF rig/clip data into ordinary editable entities, samples fixed-tick native animation and renders it through compute skinning. Timed crossfades, typed initial-state editing and paused live controls are implemented. Version 0.0.34 also exposes playback inspection and commands to handwritten C# gameplay. Direct FBX import and Mixamo workflows remain unqualified.
 
 ## Author and observe
 
@@ -18,6 +18,14 @@ Interrupting a fade freezes its currently evaluated pose as the next source, avo
 
 During Play, select a rig and pause. The live Inspector can load the current state, seek/hold, start playback or submit a crossfade. Each action explicitly advances the whole simulation one tick. Command drafts retain their observed tick; load again after external changes. These controls use the same native operations as agents.
 
-This is not a layered graph editor or retained animation timeline. C# gameplay controls, blend spaces, masks/additive layers, events, IK, retargeting, root motion and production character performance remain unfinished. Persistent game saves are separate work.
+This is not a layered graph editor or retained animation timeline. Blend spaces, masks/additive layers, events, IK, retargeting, root motion and production character performance remain unfinished. Persistent game saves are separate work.
 
 Read the [detailed contract](https://github.com/OvershockStudios/poimaengine/blob/main/docs/RUNTIME_ANIMATION.md) and [0.0.33 evidence](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-animation-blending.json). Native/JSON tests check analytic poses and rollback; GPU captures compare against independently authored reference transforms. Scripted GUI actions are distinct from physical input and full editor visual qualification.
+
+## C# gameplay
+
+`context.GetAnimation(rig)` returns native playback and transition state. `context.SetAnimation(rig, clip: 1, blendTicks: 12)` queues a 0.2-second transition for the current tick. Trigger it on a state change or input edge: submitting it every tick intentionally restarts the transition. The native system owns the clocks, so compatible game-code reload preserves an active fade.
+
+Commands apply after the gameplay callback. Queries in that callback observe the current state, including any explicit caller command already applied, but not queued gameplay edits. Duplicate targets, conflicting caller/gameplay writes and invalid samples reject the whole simulation batch. Read the [C# contract and sample](https://github.com/OvershockStudios/poimaengine/blob/main/docs/MANAGED_GAMEPLAY.md#control-animation-from-c) for timing, bounds and service ABI v3 upgrade requirements.
+
+The [0.0.34 integration evidence](https://github.com/OvershockStudios/poimaengine/blob/main/docs/evidence/m2-managed-animation.json) records Linux/Windows ABI and animation checks, the existing gameplay reload/replay regressions, and the packaged editor regression. These are bounded fixtures, not full character or frame-time qualification.
